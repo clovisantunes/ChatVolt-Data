@@ -1,0 +1,88 @@
+@import '../../styles/variables';
+
+.page {
+  min-height: 100vh;
+  background-color: $gray-50;
+  padding: $spacing-8 0;
+}
+
+.container {
+  width: 100%;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0 $spacing-4;
+
+  @media (min-width: $breakpoint-sm) {
+    padding: 0 $spacing-6;
+  }
+
+  @media (min-width: $breakpoint-lg) {
+    padding: 0 $spacing-8;
+  }
+}
+
+.header {
+  text-align: center;
+  margin-bottom: $spacing-8;
+
+  &__title {
+    font-size: $font-size-3xl;
+    font-weight: $font-weight-bold;
+    color: $gray-900;
+    margin-bottom: $spacing-2;
+  }
+
+  &__subtitle {
+    font-size: $font-size-lg;
+    color: $gray-600;
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-6;
+}
+
+.grid {
+  display: grid;
+  gap: $spacing-6;
+  grid-template-columns: 1fr;
+
+  @media (min-width: $breakpoint-lg) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.actions {
+  text-align: center;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-2;
+  padding: $spacing-2 $spacing-4;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  background-color: $gray-200;
+  color: $gray-900;
+  border: none;
+  border-radius: $border-radius;
+  cursor: pointer;
+  transition: $transition-colors;
+
+  &:hover {
+    background-color: $gray-300;
+  }
+
+  &--secondary {
+    background-color: $gray-200;
+    color: $gray-900;
+
+    &:hover {
+      background-color: $gray-300;
+    }
+  }
+}

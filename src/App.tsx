@@ -18,30 +18,39 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) =
   return user ? <>{children}</> : <Navigate to="/login" />;
 };
 
+// Componente para rota de login (redireciona se já estiver autenticado)
+const LoginRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { user, loading } = useAuth();
+  
+  if (loading) {
+    return <LoadingSpinner />;
+  }
+  
+  return user ? <Navigate to="/" /> : <>{children}</>;
+};
+
 const AppContent: React.FC = () => {
   return (
     <div className="min-h-screen bg-gray-50">
-      <Header />
-      <main>
-        <Routes>
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/" element={
-            <ProtectedRoute>
-              <UploadPage />
-            </ProtectedRoute>
-          } />
-          <Route path="/manage" element={
-            <ProtectedRoute>
-              <ManagePage />
-            </ProtectedRoute>
-          } />
-          <Route path="/edit" element={
-            <ProtectedRoute>
-              <EditValuesPage />
-            </ProtectedRoute>
-          } />
-        </Routes>
-      </main>
+      <Routes>
+        <Route path="/login" element={
+          <LoginRoute>
+            <LoginPage />
+          </LoginRoute>
+        } />
+        <Route path="/*" element={
+          <ProtectedRoute>
+            <Header />
+            <main>
+              <Routes>
+                <Route path="/" element={<UploadPage />} />
+                <Route path="/manage" element={<ManagePage />} />
+                <Route path="/edit" element={<EditValuesPage />} />
+              </Routes>
+            </main>
+          </ProtectedRoute>
+        } />
+      </Routes>
     </div>
   );
 };
